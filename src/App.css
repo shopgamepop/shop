@@ -793,7 +793,147 @@
   box-shadow: 0 0 0 4px rgba(224, 67, 127, 0.28);
 }
 
-/* ================= CUSTOM BOX BUILDER (GOOGLE FORM PARAMETERS) ================= */
+/* ================= CUSTOM BOX BUILDER (2-CARD SHOP + MODAL) ================= */
+.shop-cards-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.shop-box-card {
+  background: var(--bg-surface);
+  border: 2px solid var(--ink-primary);
+  border-radius: var(--radius-lg);
+  padding: 26px;
+  box-shadow: var(--shadow-sticker);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.shop-box-card.is-featured {
+  background: linear-gradient(180deg, #ffffff 0%, #fff4f8 100%);
+  box-shadow: 6px 6px 0 var(--pink-primary);
+}
+
+.shop-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ready-pill.is-pink {
+  background: var(--pink-primary);
+  color: #ffffff;
+}
+
+.shop-price-tag {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.shop-box-card h3 {
+  font-size: 1.45rem;
+}
+
+.shop-card-desc {
+  font-size: 0.94rem;
+  color: var(--ink-secondary);
+}
+
+.shop-feature-list {
+  list-style: none;
+  padding: 0;
+  margin: 4px 0 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.shop-feature-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.shop-card-btn {
+  margin-top: auto;
+  width: 100%;
+}
+
+/* Customizer Modal */
+.custom-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 65;
+  background: rgba(59, 23, 40, 0.56);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.custom-modal-sheet {
+  width: 100%;
+  max-width: 1040px;
+  max-height: 92vh;
+  background: var(--bg-page);
+  border: 2px solid var(--ink-primary);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 24px 50px rgba(59, 23, 40, 0.32);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.custom-modal-header {
+  padding: 16px 22px;
+  background: var(--bg-surface);
+  border-bottom: 1.5px solid var(--pink-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.custom-modal-header h2 {
+  font-size: 1.35rem;
+  margin-top: 2px;
+}
+
+.custom-modal-body {
+  padding: 22px;
+  overflow-y: auto;
+}
+
+@media (max-width: 820px) {
+  .shop-cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .custom-modal-backdrop {
+    padding: 0;
+    align-items: flex-end;
+  }
+
+  .custom-modal-sheet {
+    max-height: 94vh;
+    border-radius: 22px 22px 0 0;
+    border-bottom: none;
+  }
+
+  .custom-modal-body {
+    padding: 16px;
+  }
+}
 .tin-preview-stage {
   display: flex;
   flex-direction: column;

@@ -14,6 +14,7 @@ import './App.css';
 export function App() {
   const [bagItems, setBagItems] = useState<CartItem[]>([]);
   const [isBagOpen, setIsBagOpen] = useState(false);
+  const [isCustomModalOpen, setIsCustomModalOpen] = useState(false);
   const [savedContact, setSavedContact] = useState('');
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
@@ -21,6 +22,7 @@ export function App() {
     function handleKeyDown(e: KeyboardEvent) {
       if (e.key === 'Escape') {
         setIsBagOpen(false);
+        setIsCustomModalOpen(false);
       }
     }
     window.addEventListener('keydown', handleKeyDown);
@@ -94,10 +96,18 @@ export function App() {
       <Navbar bagCount={totalCount} onOpenBag={() => setIsBagOpen(true)} />
 
       <main>
-        <Hero onQuickAddReadyMade={handleQuickAddReadyMade} />
+        <Hero
+          onQuickAddReadyMade={handleQuickAddReadyMade}
+          onOpenCustomize={() => setIsCustomModalOpen(true)}
+        />
         <GamesShowcase />
         <MiniArcade />
-        <CustomBoxBuilder onAddToBag={addToBag} />
+        <CustomBoxBuilder
+          isModalOpen={isCustomModalOpen}
+          onOpenModal={() => setIsCustomModalOpen(true)}
+          onCloseModal={() => setIsCustomModalOpen(false)}
+          onAddToBag={addToBag}
+        />
         <OccasionsAndFaq />
       </main>
 
@@ -105,10 +115,14 @@ export function App() {
 
       {/* Mobile Sticky Bottom Bar */}
       <div className="mobile-bottom-bar" role="region" aria-label="Quick mobile actions">
-        <a href="#customize" className="btn btn-secondary btn-sm mobile-bar-btn">
+        <button
+          type="button"
+          className="btn btn-secondary btn-sm mobile-bar-btn"
+          onClick={() => setIsCustomModalOpen(true)}
+        >
           <Sparkles size={16} aria-hidden="true" />
           <span>Custom Box</span>
-        </a>
+        </button>
         <button
           type="button"
           className="btn btn-primary btn-sm mobile-bar-btn"

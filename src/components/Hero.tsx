@@ -3,9 +3,10 @@ import { CUSTOM_BOX_PRICE_BHD, READY_MADE_PRICE_BHD } from '../data/gamePopData'
 
 interface HeroProps {
   onQuickAddReadyMade: () => void;
+  onOpenCustomize: () => void;
 }
 
-export function Hero({ onQuickAddReadyMade }: HeroProps) {
+export function Hero({ onQuickAddReadyMade, onOpenCustomize }: HeroProps) {
   return (
     <section id="top" className="hero-section">
       <div className="container hero-grid">
@@ -28,10 +29,10 @@ export function Hero({ onQuickAddReadyMade }: HeroProps) {
           </p>
 
           <div className="hero-cta-row">
-            <a href="#customize" className="btn btn-primary">
+            <button type="button" className="btn btn-primary" onClick={onOpenCustomize}>
               <Sparkles size={18} aria-hidden="true" />
               <span>Customize Your Box • {CUSTOM_BOX_PRICE_BHD.toFixed(1)} BHD</span>
-            </a>
+            </button>
 
             <button type="button" className="btn btn-secondary" onClick={onQuickAddReadyMade}>
               <PackageCheck size={18} aria-hidden="true" />
